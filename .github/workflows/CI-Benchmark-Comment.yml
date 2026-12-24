@@ -1,0 +1,15 @@
+name: CI-Benchmark-Comment
+on:
+  workflow_run:
+    workflows: ["CI-Benchmark"]  # must match the name: in CI-Benchmark.yml
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: MilesCranmer/AirspeedVelocity.jl/comment@action-v1
